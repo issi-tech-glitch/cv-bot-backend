@@ -5,11 +5,16 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.137.1",
-    "openai>=2.41.1",
-    "pydantic[email]>=2.13.4",
-    "pypdf>=6.13.2",
-    "python-dotenv>=1.2.2",
-    "requests>=2.34.2",
-    "uvicorn[standard]>=0.49.0",
+    "fastapi>=0.137.1,<1",
+    "openai>=2.41.1,<3",
+    "pydantic[email]>=2.13.4,<3",
+    "pypdf>=6.13.2,<8",
+    "python-dotenv>=1.2.2,<2",
+    "requests>=2.34.2,<3",
+    "uvicorn[standard]>=0.49.0,<1",
 ]
+
+[tool.uv]
+# Neue Versionen erst nach 7 Tagen übernehmen. Renovate gibt seine Wartezeit
+# bei der Lock file maintenance nicht an uv weiter.
+exclude-newer = "7 days"
